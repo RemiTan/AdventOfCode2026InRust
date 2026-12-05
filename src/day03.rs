@@ -37,8 +37,8 @@ pub fn solution() {
             }
 
             // 1. Axis-aligned squares
-            let max_k = (height - 1 - i).min(width - 1 - j);
-            axis_aligned_square += count_axis_aligned_square_from_position(&map, i, j, max_k);
+            axis_aligned_square +=
+                count_axis_aligned_square_from_position(&map, i, j, height, width);
 
             // 2. Rotated squares (any angle)
             rotated_square_count += count_rotated_square_from_position(
@@ -58,10 +58,12 @@ fn count_axis_aligned_square_from_position(
     map: &[Vec<char>],
     i: usize,
     j: usize,
-    max_k: usize,
+    height: usize,
+    width: usize,
 ) -> u32 {
     let mut counter = 0;
-    for k in 1..=max_k {
+
+    for k in 1..=(height - 1 - i).min(width - 1 - j) {
         if map[i + k][j] == TREE && map[i][j + k] == TREE && map[i + k][j + k] == TREE {
             counter += 1;
         }
@@ -77,6 +79,7 @@ fn count_rotated_square_from_position(
     width: isize,
 ) -> u32 {
     let mut counter = 0;
+
     for dr in 1..height {
         for dc in -(width - 1)..width {
             let r1 = i;
